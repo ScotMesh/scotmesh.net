@@ -4,7 +4,7 @@ Last updated 18 December 2026
 
 ## Who we are and what this covers
 
-ScotMesh is run by **Alex (MM7ROQ)**, a private individual and unpaid volunteer, who is the data controller for everything in this policy. ScotMesh is not a company, charity or trading name. Contact: **[contact@scotmesh.net](mailto:contact@scotmesh.net)**.
+scotmesh.net and the services in this policy are run by **Alex (MM7ROQ)**, a private individual and unpaid volunteer, who is the data controller for all of them. They are not run by a company, charity or other organisation. Contact: **[contact@scotmesh.net](mailto:contact@scotmesh.net)**.
 
 This policy covers every website and service under scotmesh.net:
 
