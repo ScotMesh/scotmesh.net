@@ -1,0 +1,168 @@
+# Privacy policy
+
+Last updated 18 December 2026
+
+## Who we are and what this covers
+
+ScotMesh is run by **Alex (MM7ROQ)**, a private individual and unpaid volunteer, who is the data controller for everything in this policy. ScotMesh is not a company, charity or trading name. Contact: **[contact@scotmesh.net](mailto:contact@scotmesh.net)**.
+
+This policy covers every website and service under scotmesh.net:
+
+| Service | What it does |
+| --- | --- |
+| scotmesh.net | The main site, linking the networks |
+| meshcore.scotmesh.net | MeshCore guides, settings, peers, the Quick setup flasher and the Wrapped review |
+| meshtastic.scotmesh.net | Meshtastic guides, network statistics and the Wrapped review |
+| rns.scotmesh.net | The Reticulum site and node status |
+| wiki.scotmesh.net | The ScotMesh wiki |
+| corescope.scotmesh.net | Live MeshCore network activity: nodes, packets, channels and maps |
+| beacon.scotmesh.net | A second view of MeshCore activity, with repeater health and alerts |
+| map.scotmesh.net, the coverage map | Live and historic coverage maps |
+| mqtt.scotmesh.net | Our MQTT server: observers send it what they hear, and our tools read from it |
+| stream.scotmesh.net | ScotMesh Stream: the public MQTT feed with accounts, and node and observer removal |
+| ScotMesh Alerts | Discord messages when a repeater you watch goes quiet |
+
+It doesn't cover the radio network itself. We don't control other people's radios, what they transmit or who hears it over the air; this policy applies once data reaches our services. Discord, Facebook, MeshFlow, GitHub and other sites we link to have their own policies.
+
+## How mesh data reaches us
+
+What a radio transmits can be heard by anyone in range. As with amateur radio's APRS, what's on air is treated as public: if you don't want something published, don't transmit it.
+
+Most of our data comes from **observers**: listening stations run by volunteers that report the traffic they hear to our MQTT server. So we may hold data about your radio even if you have never visited our websites.
+
+- **Adverts** carry a node's name, public key, role and, if you set one, its location. They are the main data we can link to a particular radio.
+- **Public channels** (hashtag channels and others with publicly known keys) can be read by anyone, so we store and display their messages, with the nickname the sender chose.
+- **Direct messages and private channels** are encrypted. We may store the encrypted packets and their routes, but we hold no keys and can't read them.
+- **Routes** record the repeaters a packet passed through, usually as short codes that several nodes share.
+
+A node name, or a location set at your home, can identify you. We show locations as your radio broadcasts them.
+
+## What we collect
+
+| If you… | We may hold |
+| --- | --- |
+| Have a radio an observer hears | Node name, public key, role, advertised location, when it was heard, the routes its packets took and signal strength |
+| Post on a public channel | The message, the nickname shown with it, and when it was heard |
+| Send a direct or private message | The encrypted packet and its routing details, never the readable content |
+| Run an observer | Its name, public key, area code, status, the packets it reports and its IP address; monitoring keys, if it uploads them for repeater polling |
+| Run a repeater we poll | Battery level and other health readings |
+| Sign up for ScotMesh Stream | Your name, email address, what the feed is for (and a website or app link if you give one), a hashed password, when you agreed to the terms, and the IP address and time of each connection |
+| Remove a node or observer | Its public key, a removal ID and a record of each step; your email address, only if you ask for a receipt |
+| Use ScotMesh Alerts | Your Discord ID, username and avatar, sign-in times, the nodes you watch and the alerts sent to you |
+| Have a wiki account | Username, your edits, and an email address if you add one |
+| Email us | Your email address and what you wrote |
+| Visit any of our websites | IP address, pages requested, time and browser type, in server logs |
+
+The Quick setup flasher runs in your browser: the settings you choose go to your radio, not to us. When it downloads firmware through our server, that server sees your IP address.
+
+We never ask for a radio's private key. To prove a node is yours, Stream asks the node to transmit a one-time name or sign a message.
+
+### Cookies and outside content
+
+The wiki, Stream and ScotMesh Alerts use a cookie to keep you signed in. Our map tools may save display settings in your browser. We don't use advertising or tracking cookies.
+
+Some pages load maps, fonts or code from other companies, including CARTO, OpenFreeMap, OpenStreetMap, Esri, Google Fonts and unpkg. Those companies receive your IP address when your browser fetches that content.
+
+## Why we use it and our lawful basis
+
+We use this data to run our websites, maps, alerts and MQTT feeds, and to keep them working and safe.
+
+| Purpose | Lawful basis under UK GDPR |
+| --- | --- |
+| Showing network activity, public channel messages and coverage | Legitimate interests: giving the community useful tools built from what is already on air |
+| Sharing the live feed through ScotMesh Stream | Legitimate interests: letting others build maps, apps and research from public radio data |
+| Knowing who has a Stream login and why, and ending access after misuse | Legitimate interests: accountability for the feed |
+| Removing nodes and observers, sending removal receipts and keeping a record of each removal | Legal obligation and legitimate interests: honouring your rights and being able to show we did |
+| Providing a Stream login, alerts or wiki account you signed up for | Contract: providing the service you asked for |
+| Keeping servers secure and preventing abuse | Legitimate interests: protecting the services |
+| Answering your emails | Legitimate interests: replying to you |
+
+Where we rely on legitimate interests, you can object (see [Your choices and rights](#your-choices-and-rights)). We don't make automated decisions that have legal or similarly significant effects on you.
+
+## Who can see it and who we share it with
+
+Mesh data on our websites and maps is open to anyone on the internet. Account details, email addresses, passwords, IP addresses, server logs, monitoring keys and alert settings are never published.
+
+- **ScotMesh Stream readers.** Anyone who signs up and agrees to the terms can read the live feed: node names, public keys, locations, routes, signal details, observer status, public channel messages and encrypted packets. Removed nodes and observers are filtered out. Readers may keep their own copies, which we don't control; our terms ask them not to misuse the data or try to decrypt messages they don't already have the key for, such as private group chats.
+- **Hosting providers.** Our servers are hosted by Contabo, in the UK, and the Online Amateur Radio Community (OARC).
+- **Proton.** Our email, including Stream confirmations, password resets and removal receipts, is sent and stored by Proton AG in Switzerland.
+- **Discord.** ScotMesh Alerts uses Discord to sign you in and send your alerts. Signing in adds you to the ScotMesh Alerts Discord server.
+- **Authorities,** if the law requires it.
+
+We don't sell personal data or share it for advertising.
+
+Some recipients are outside the UK: Proton in Switzerland, which the UK recognises as giving adequate protection, Discord in the United States, and Stream readers anywhere. Public pages can be read from any country.
+
+## How long we keep it
+
+We keep packets, including public channel messages, for up to 12 months, so coverage can be compared across the seasons. They are then deleted automatically.
+
+| Data | Kept for |
+| --- | --- |
+| Packets and channel messages in CoreScope and Beacon | Up to 12 months |
+| Repeater health readings in Beacon | 31 days |
+| Summary statistics in Beacon | Up to 12 months |
+| Node records | 12 months after the node was last heard |
+| Observer records | Until the observer is removed |
+| Stream account: name, email, purpose, terms agreed | While the account is open, then 12 months. A login unused for 12 months is closed |
+| Stream connection records (IP address and times) | 12 months |
+| A removed node's or observer's data | Hidden at once, deleted at 04:00 UK time at least 7 days later |
+| A removed node's public key | As long as it stays removed, so it stays filtered out |
+| Removal ID and record of each step | 12 months after the removal finishes |
+| Your email address for a removal receipt | Until the final receipt is sent, then deleted |
+| Deleted rows, saved in case a deletion goes wrong | 24 hours |
+| Website server logs | About 14 days |
+| MQTT server logs | Until overwritten; capped by size, not time |
+| ScotMesh Alerts account and history | Until you ask us to delete it |
+| Wiki account and edits | While the wiki runs; edits stay in the public page history |
+| Emails to contact@scotmesh.net | As long as needed to deal with them |
+
+Server backups can hold data for longer than the live copy. Stream readers may keep their own copies, which we don't control.
+
+## Your choices and rights
+
+### Removing a node
+
+If a node is yours, remove it at [stream.scotmesh.net](https://stream.scotmesh.net/#node). You prove it from the node itself, by sending a one-time name in an advert or signing a message with the radio, and it is removed automatically:
+
+1. Within about a minute it is hidden from CoreScope, Beacon and the Stream feed.
+2. Its stored data is deleted at 04:00 UK time at least 7 days later. Until then you can undo the removal and nothing is lost.
+3. We keep only its public key, so it stays filtered out if your radio is heard again.
+
+You get a removal ID, and can ask for an emailed confirmation and a receipt when the data is deleted; your email address is deleted after the receipt. If you want the public key removed too, email us with the removal ID; without it we can't guarantee the node won't reappear when it is heard.
+
+For a lost, broken, sold or stolen node, email us and we will remove it by hand.
+
+### Removing an observer
+
+Follow the steps at [stream.scotmesh.net](https://stream.scotmesh.net/#observer) to switch off its reporting. Once it has sent nothing for an hour, we hide it.
+
+### Other ways to limit what we receive
+
+- Turn off location sharing, or set a position away from your home.
+- Use a node name that doesn't identify you.
+- Use direct messages or a private channel for anything you don't want public.
+
+### Your rights under UK data protection law
+
+You can ask us to give you a copy of your data, correct it, delete it, restrict how we use it, or transfer data you gave us for an account. You can object at any time to our use of your data on the basis of legitimate interests; we will stop unless we have compelling reasons to continue, and will tell you what they are.
+
+We usually can't tell who sent traffic other than adverts: most of it is encrypted, and anyone can choose any nickname on a public channel. So we can't normally find messages by sender. If a specific public message contains your personal details, send us its channel, time and text and we will look into removing it.
+
+We can't delete copies held by other people, including Stream readers.
+
+### Making a request or complaint
+
+Email **[contact@scotmesh.net](mailto:contact@scotmesh.net)**, with the node name and public key if it's about a radio. We may ask you to show that you control it. We will reply within one month, and it's free in most cases.
+
+To complain about how we've handled your data, email the same address; we will acknowledge it within 30 days and tell you the outcome. You can also complain to the UK regulator, the [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/).
+
+## Security, children and changes
+
+Connections to our websites and MQTT servers are encrypted, and every MQTT login is checked. Passwords are stored only as hashes. Only the people who run the servers can reach them. No system is perfectly secure: if a breach puts you at high risk, we will tell you where we can.
+
+Our services are not aimed at children. Stream logins and ScotMesh Alerts are for people aged 13 or over.
+
+We will update this policy when our services change, and announce significant changes on the ScotMesh Discord. The date at the top shows when it last changed.
+
+For any question or request, email **[contact@scotmesh.net](mailto:contact@scotmesh.net)**.

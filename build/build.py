@@ -633,7 +633,7 @@ __TOOLS__
       </ul>
     </div>
     <div class="foot-bar">
-      <span>ScotMesh &middot; EDI Region &middot; hosted by <a href="https://www.oarc.uk/" target="_blank" rel="noopener">OARC</a></span>
+      <span>ScotMesh &middot; EDI Region &middot; hosted by <a href="https://www.oarc.uk/" target="_blank" rel="noopener">OARC</a> &middot; <a href="https://scotmesh.net/privacy/">Privacy</a></span>
       <span class="mono">Service administration by Alex (MM7ROQ)</span>
     </div>
   </div>
