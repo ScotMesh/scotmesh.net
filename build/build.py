@@ -1,4 +1,4 @@
-import json, pathlib
+import json, re, pathlib
 
 A = json.loads(pathlib.Path('assets.json').read_text())
 
@@ -144,7 +144,7 @@ HEAD = '''<title>ScotMesh</title>
     content: ""; position: absolute; inset: 6% -6%; z-index: -1; pointer-events: none;
     background: radial-gradient(60% 55% at 62% 62%, rgba(0,94,184,.16), transparent 70%);
   }
-  .scotmap { display: block; width: 100%; height: auto; max-height: 600px; margin-inline: auto; }
+  .scotmap { display: block; width: 100%; height: auto; max-height: 720px; margin-inline: auto; }
   .scotmap .coast { fill: none; stroke: var(--saltire); stroke-opacity: .95; stroke-width: 1.15;
     stroke-linejoin: round; stroke-linecap: round; }
   .scotmap .inset-box { fill: rgba(0,94,184,.10); stroke: var(--saltire); stroke-opacity: .7; stroke-width: .8; }
@@ -246,7 +246,7 @@ HEAD = '''<title>ScotMesh</title>
     /* one column: the map, then the headline, then the cards */
     .hero-grid { grid-template-columns: 1fr; gap: 26px; padding-block: 34px 20px; }
     h1 { max-width: none; }
-    .scotmap { max-height: 440px; }
+    .scotmap { max-height: 500px; }
     /* the map leads on phones; the headline follows it */
     .hero-map-layer { order: -1; }
     .nav .wrap { padding-block: 10px; row-gap: 4px; }
@@ -362,17 +362,19 @@ def scotmap():
     P = json.loads(pathlib.Path('points.json').read_text())
     coast = pathlib.Path('coast.txt').read_text()
     land = pathlib.Path('land-path.txt').read_text()
-    inset = pathlib.Path('inset.txt').read_text()
-    X0, Y0, W, H = -8, -8, 536, 679
+    shetland = pathlib.Path('shetland.txt').read_text()   # in its true place, north-east of Orkney
+    sy = [float(v) for v in re.findall(r'[ML][-\d.]+ ([-\d.]+)', shetland)]
+    sx = [float(v) for v in re.findall(r'[ML]([-\d.]+) ', shetland)]
+    X0, Y0 = -8, int(min(sy) - 8)
+    W, H = max(536, int(max(sx) + 8 - X0) + 1), 671 - Y0
     band = H / 5 * 0.62
     o = ['<svg xmlns:xlink="http://www.w3.org/1999/xlink" class="scotmap" viewBox="%d %d %d %d" role="img" aria-label="Map of Scotland with every MeshCore and Meshtastic node heard, in each network\'s colour">' % (X0, Y0, W, H)]
     # the saltire on the land, quiet, as on the sibling sites
-    o.append('<defs><clipPath id="scot-clip"><path d="%s"/></clipPath></defs>' % land)
+    o.append('<defs><clipPath id="scot-clip"><path d="%s %s"/></clipPath></defs>' % (land, shetland))
     o.append('<g clip-path="url(#scot-clip)"><rect x="%d" y="%d" width="%d" height="%d" fill="#122140"/>'
              '<path d="M%d %d L%d %d M%d %d L%d %d" stroke="#FFFFFF" stroke-width="%g" fill="none" stroke-opacity=".10"/></g>'
              % (X0, Y0, W, H, X0, Y0, X0+W, Y0+H, X0+W, Y0, X0, Y0+H, band))
-    o.append('<path class="coast" d="%s"/>' % coast)
-    o.append(inset)
+    o.append('<path class="coast" d="%s%s"/>' % (coast, shetland))
     halo = ' stroke="#0A1424" stroke-width="0.8" paint-order="stroke"'
     # MeshCore first, then Meshtastic on top: both dense in the central belt,
     # and drawing order is not a ranking — the smaller set reads better above.
