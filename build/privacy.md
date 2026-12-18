@@ -13,14 +13,14 @@ This policy covers every website and service under scotmesh.net:
 | scotmesh.net | The main site, linking the networks |
 | meshcore.scotmesh.net | MeshCore guides, settings, peers, the Quick setup flasher and the Wrapped review |
 | meshtastic.scotmesh.net | Meshtastic guides, network statistics and the Wrapped review |
-| rns.scotmesh.net | The Reticulum site and node status |
 | wiki.scotmesh.net | The ScotMesh wiki |
-| corescope.scotmesh.net | Live MeshCore network activity: nodes, packets, channels and maps |
-| beacon.scotmesh.net | A second view of MeshCore activity, with repeater health and alerts |
-| map.scotmesh.net, the coverage map | Live and historic coverage maps |
+| corescope.scotmesh.net | Live MeshCore network activity: nodes, packets, channels and maps, with optional accounts |
+| beacon.scotmesh.net | A second view of MeshCore activity, with repeater health and optional accounts |
+| map.scotmesh.net, the coverage map | Live and historic coverage maps, and a planner whose plans you can share by link |
 | mqtt.scotmesh.net | Our MQTT server: observers send it what they hear, and our tools read from it |
 | stream.scotmesh.net | ScotMesh Stream: the public MQTT feed with accounts, and node and observer removal |
 | ScotMesh Alerts | Discord messages when a repeater you watch goes quiet |
+| status.scotmesh.net | Whether each of our services is up |
 
 It doesn't cover the radio network itself. We don't control other people's radios, what they transmit or who hears it over the air; this policy applies once data reaches our services. Discord, Facebook, MeshFlow, GitHub and other sites we link to have their own policies.
 
@@ -48,8 +48,12 @@ A node name, or a location set at your home, can identify you. We show locations
 | Run a repeater we poll | Battery level and other health readings |
 | Sign up for ScotMesh Stream | Your name, email address, what the feed is for (and a website or app link if you give one), a hashed password, when you agreed to the terms, and the IP address and time of each connection |
 | Remove a node or observer | Its public key, a removal ID and a record of each step; your email address, only if you ask for a receipt |
-| Use ScotMesh Alerts | Your Discord ID, username and avatar, sign-in times, the nodes you watch and the alerts sent to you |
+| Make a Beacon account | Your username, display name, email address, a hashed password, when you signed up and last signed in, and for each signed-in device its IP address, browser or app name and times. If you use them: your saved map pins and range, and the repeaters you ask for health readings with their guest passwords, stored encrypted |
+| Make a CoreScope account | Your display name, email address, a hashed password, when you signed up and last signed in, your signed-in devices, your synced settings (such as favourite nodes and saved filters), the repeaters you claim and the details you give for them, a history of actions on your account, and a record of each email we sent you |
+| Use ScotMesh Alerts | Your Discord ID, username and avatar, sign-in times, the nodes you watch with their battery readings and settings, and every alert sent to you |
 | Have a wiki account | Username, your edits, and an email address if you add one |
+| Share a coverage plan | The plan: repeater positions, labels and any notes you wrote |
+| Ask for a copy of your data | Your request, how we checked it was you, and the copy we made |
 | Email us | Your email address and what you wrote |
 | Visit any of our websites | IP address, pages requested, time and browser type, in server logs |
 
@@ -59,7 +63,7 @@ We never ask for a radio's private key. To prove a node is yours, Stream asks th
 
 ### Cookies and outside content
 
-The wiki, Stream and ScotMesh Alerts use a cookie to keep you signed in. Our map tools may save display settings in your browser. We don't use advertising or tracking cookies.
+The wiki, Stream, Beacon, CoreScope and ScotMesh Alerts use a cookie to keep you signed in. Our map tools may save display settings in your browser. We don't use advertising or tracking cookies.
 
 Some pages load maps, fonts or code from other companies, including CARTO, OpenFreeMap, OpenStreetMap, Esri, Google Fonts and unpkg. Those companies receive your IP address when your browser fetches that content.
 
@@ -73,7 +77,8 @@ We use this data to run our websites, maps, alerts and MQTT feeds, and to keep t
 | Sharing the live feed through ScotMesh Stream | Legitimate interests: letting others build maps, apps and research from public radio data |
 | Knowing who has a Stream login and why, and ending access after misuse | Legitimate interests: accountability for the feed |
 | Removing nodes and observers, sending removal receipts and keeping a record of each removal | Legal obligation and legitimate interests: honouring your rights and being able to show we did |
-| Providing a Stream login, alerts or wiki account you signed up for | Contract: providing the service you asked for |
+| Providing a Stream login, a Beacon or CoreScope account, alerts or a wiki account you signed up for, and keeping the plans you share | Contract: providing the service you asked for |
+| Giving you a copy of your data and keeping a record that we did | Legal obligation |
 | Keeping servers secure and preventing abuse | Legitimate interests: protecting the services |
 | Answering your emails | Legitimate interests: replying to you |
 
@@ -81,11 +86,11 @@ Where we rely on legitimate interests, you can object (see [Your choices and rig
 
 ## Who can see it and who we share it with
 
-Mesh data on our websites and maps is open to anyone on the internet. Account details, email addresses, passwords, IP addresses, server logs, monitoring keys and alert settings are never published.
+Mesh data on our websites and maps is open to anyone on the internet. Account details, email addresses, passwords, IP addresses, server logs, monitoring keys and alert settings are never published. Two exceptions you choose: on CoreScope, the display name of each person who claims a repeater, and of the last person to edit its details, is shown on that repeater's page; and anyone with a shared plan's link can open it.
 
 - **ScotMesh Stream readers.** Anyone who signs up and agrees to the terms can read the live feed: node names, public keys, locations, routes, signal details, observer status, public channel messages and encrypted packets. Removed nodes and observers are filtered out. Readers may keep their own copies, which we don't control; our terms ask them not to misuse the data or try to decrypt messages they don't already have the key for, such as private group chats.
 - **Hosting providers.** Our servers are hosted by Contabo, in the UK, and the Online Amateur Radio Community (OARC).
-- **Proton.** Our email, including Stream confirmations, password resets and removal receipts, is sent and stored by Proton AG in Switzerland.
+- **Proton.** Our email, including account confirmations and password resets for Stream, Beacon and CoreScope, and removal receipts, is sent and stored by Proton AG in Switzerland.
 - **Discord.** ScotMesh Alerts uses Discord to sign you in and send your alerts. Signing in adds you to the ScotMesh Alerts Discord server.
 - **Authorities,** if the law requires it.
 
@@ -113,11 +118,19 @@ We keep packets, including public channel messages, for up to 12 months, so cove
 | Deleted rows, saved in case a deletion goes wrong | 24 hours |
 | Website server logs | About 14 days |
 | MQTT server logs | Until overwritten; capped by size, not time |
-| ScotMesh Alerts account and history | Until you ask us to delete it |
+| Beacon account, its devices, pins and readings requests | Until you delete it. A sign-up never confirmed is removed after a week. Devices stay signed in for 30 days of not being used, and the app for at most a year |
+| CoreScope account, settings, claims and devices | Until you delete it. Devices stay signed in for 30 days of not being used |
+| CoreScope sign-in records | 90 days |
+| CoreScope record of emails sent to you, with the address | 90 days, also after you delete the account |
+| CoreScope history of actions on your account | Kept; once the account is deleted it is linked only to an account number |
+| ScotMesh Alerts account, watched nodes and every alert sent | Until you ask us to delete it; nothing is deleted automatically before then |
+| Shared coverage plans | 7 days |
+| Copy of your data that we made for you | Deleted from our server 3 days after it is made |
+| Record of a request for your data | 12 months |
 | Wiki account and edits | While the wiki runs; edits stay in the public page history |
 | Emails to contact@scotmesh.net | As long as needed to deal with them |
 
-Server backups can hold data for longer than the live copy. Stream readers may keep their own copies, which we don't control.
+Backups: copies of the Stream and CoreScope account databases are kept for 7 days, so an account you delete stays in them for up to 7 days. Other server backups can hold data for longer than the live copy. Stream readers may keep their own copies, which we don't control.
 
 ## Your choices and rights
 
@@ -127,11 +140,13 @@ If a node is yours, remove it at [stream.scotmesh.net](https://stream.scotmesh.n
 
 1. Within about a minute it is hidden from CoreScope, Beacon and the Stream feed.
 2. Its stored data is deleted at 04:00 UK time at least 7 days later. Until then you can undo the removal and nothing is lost.
-3. We keep only its public key, so it stays filtered out if your radio is heard again.
+3. We keep only its public key, so it stays filtered out if your radio is heard again. A new key, for example after a reset, is a new node and needs removing again.
 
 You get a removal ID, and can ask for an emailed confirmation and a receipt when the data is deleted; your email address is deleted after the receipt. If you want the public key removed too, email us with the removal ID; without it we can't guarantee the node won't reappear when it is heard.
 
 For a lost, broken, sold or stolen node, email us and we will remove it by hand.
+
+Packets that other nodes send can still pass through your node after it is removed. Their routes name each repeater only by a short code of one to three bytes, which we can't filter out without altering everyone's packets. Once your node is removed we hold no record that links that code to it, so it is shown as an unknown hop.
 
 ### Removing an observer
 
@@ -151,6 +166,18 @@ We usually can't tell who sent traffic other than adverts: most of it is encrypt
 
 We can't delete copies held by other people, including Stream readers.
 
+### Getting a copy of your data
+
+Email **[contact@scotmesh.net](mailto:contact@scotmesh.net)** and tell us what to search:
+
+- the public key of each radio that is yours (you can have more than one);
+- the email address of your Stream, Beacon or CoreScope account;
+- your Discord ID, for ScotMesh Alerts.
+
+We check it's you first: from each radio, by a one-time name in an advert or a signed message; for an account, by a reply from its email address. We then send you one PDF covering every service, with the data attached as a file you can reuse. Your copy is deleted from our server 3 days after it is made.
+
+On Beacon and CoreScope you can also delete your account yourself, and CoreScope has a “Download my data” button under “My account”.
+
 ### Making a request or complaint
 
 Email **[contact@scotmesh.net](mailto:contact@scotmesh.net)**, with the node name and public key if it's about a radio. We may ask you to show that you control it. We will reply within one month, and it's free in most cases.
@@ -161,7 +188,7 @@ To complain about how we've handled your data, email the same address; we will a
 
 Connections to our websites and MQTT servers are encrypted, and every MQTT login is checked. Passwords are stored only as hashes. Only the people who run the servers can reach them. No system is perfectly secure: if a breach puts you at high risk, we will tell you where we can.
 
-Our services are not aimed at children. Stream logins and ScotMesh Alerts are for people aged 13 or over.
+Our services are not aimed at children. Accounts on Stream, Beacon, CoreScope and ScotMesh Alerts are for people aged 13 or over.
 
 We will update this policy when our services change, and announce significant changes on the ScotMesh Discord. The date at the top shows when it last changed.
 
