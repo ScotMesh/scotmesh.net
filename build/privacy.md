@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated 24 December 2026
+Last updated 26 December 2026
 
 ## Who we are and what this covers
 
@@ -18,6 +18,7 @@ This policy covers every website and service under scotmesh.net:
 | corescope.scotmesh.net | Live MeshCore network activity: nodes, packets, channels and maps, with optional accounts |
 | beacon.scotmesh.net | A second view of MeshCore activity, with repeater health and optional accounts |
 | map.scotmesh.net, the coverage map | Live and historic coverage maps, and a planner whose plans you can share by link |
+| reach.scotmesh.net | The reach checker: send a code from your radio and see which observers heard it, with results you can share by link |
 | mqtt.scotmesh.net | Our MQTT server: observers send it what they hear, and our tools read from it |
 | stream.scotmesh.net | ScotMesh Stream: the public MQTT feed and web API with accounts, and node and observer removal |
 | ScotMesh Alerts | Discord messages when a repeater you watch goes quiet, signed in with your ScotMesh account |
@@ -55,6 +56,7 @@ A node name, or a location set at your home, can identify you. We show locations
 | Make a CoreScope account | Your display name, email address, a hashed password, when you signed up and last signed in, your signed-in devices, your synced settings (such as favourite nodes and saved filters), the repeaters you claim and the details you give for them, a history of actions on your account, and a record of each email we sent you |
 | Use ScotMesh Alerts | Your Discord ID, username and avatar, sign-in times, the nodes you watch with their battery readings and settings, and every alert sent to you |
 | Have a wiki account | Username, your edits, and an email address if you add one |
+| Send a reach checker code | The code and message, the nickname shown with it, and which observers heard it, when, how strongly and by what route |
 | Share a coverage plan | The plan: repeater positions, labels and any notes you wrote |
 | Ask for a copy of your data | Your request, how we checked it was you, and the copy we made; if we email it to you, the address we send it to |
 | Email us | Your email address and what you wrote |
@@ -66,7 +68,7 @@ We never ask for a radio's private key. To prove a node is yours, Stream asks th
 
 ### Cookies and outside content
 
-ScotMesh accounts, the wiki, Stream, Beacon, CoreScope and ScotMesh Alerts use a cookie to keep you signed in. Our map tools may save display settings in your browser. We don't use advertising or tracking cookies.
+ScotMesh accounts, the wiki, Stream, Beacon, CoreScope and ScotMesh Alerts use a cookie to keep you signed in. Our map tools and the reach checker may save display settings and your past checks in your browser. We don't use advertising or tracking cookies.
 
 Some pages load maps, fonts or code from other companies, including CARTO, OpenFreeMap, OpenStreetMap, Esri, Google Fonts and unpkg. Those companies receive your IP address when your browser fetches that content.
 
@@ -133,6 +135,7 @@ We keep packets, including public channel messages, for up to 12 months, so cove
 | CoreScope history of actions on your account | Kept; once the account is deleted it is linked only to an account number |
 | ScotMesh Alerts account, watched nodes and every alert sent | Until you ask us to delete it; nothing is deleted automatically before then |
 | Shared coverage plans | 7 days |
+| Reach checker results | 7 days, including any already made when a node is removed |
 | Copy of your data that we made for you, and the email address we sent it to | Deleted from our server 3 days after it is made |
 | Record of a request for your data | 12 months |
 | Wiki account and edits | While the wiki runs; edits stay in the public page history |
