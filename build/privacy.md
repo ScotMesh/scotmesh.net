@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated 26 December 2026
+Last updated 27 December 2026
 
 ## Who we are and what this covers
 
@@ -20,7 +20,7 @@ This policy covers every website and service under scotmesh.net:
 | map.scotmesh.net, the coverage map | Live and historic coverage maps, and a planner whose plans you can share by link |
 | reach.scotmesh.net | The reach checker: send a code from your radio and see which observers heard it, with results you can share by link |
 | mqtt.scotmesh.net | Our MQTT server: observers send it what they hear, and our tools read from it |
-| stream.scotmesh.net | ScotMesh Stream: the public MQTT feed and web API with accounts, and node and observer removal |
+| stream.scotmesh.net | ScotMesh Stream: the public MQTT feed, web API and AI app connection with accounts, and node and observer removal |
 | ScotMesh Alerts | Discord messages when a repeater you watch goes quiet, signed in with your ScotMesh account |
 | status.scotmesh.net | Whether each of our services is up |
 
@@ -51,6 +51,7 @@ A node name, or a location set at your home, can identify you. We show locations
 | Have a ScotMesh account | Your name, email address, a hashed password, and if you link Discord: your Discord ID, username, picture and whether you're in the ScotMesh Discord server. Also which of our services you have signed in to and when, each signed-in browser with its IP address, and a history of changes to the account |
 | Sign up for ScotMesh Stream | Your name, email address, what the feed is for (and a website or app link if you give one), a hashed password, when you agreed to the terms, and the IP address and time of each connection |
 | Use the Stream web API | When your key was made and last used, and how many requests you make each day. The key itself is kept only as a one-way hash |
+| Connect an AI app, such as Claude or ChatGPT, to Stream | The app's name, when you connected it and last used it, and how many lookups it makes each day. We don't keep your questions. Its access token is kept only as a one-way hash |
 | Remove a node or observer | Its public key, a removal ID and a record of each step; your email address, only if you ask for a receipt |
 | Make a Beacon account | Your username, display name, email address, a hashed password, when you signed up and last signed in, and for each signed-in device its IP address, browser or app name and times. If you use them: your saved map pins and range, and the repeaters you ask for health readings with their guest passwords, stored encrypted |
 | Make a CoreScope account | Your display name, email address, a hashed password, when you signed up and last signed in, your signed-in devices, your synced settings (such as favourite nodes and saved filters), the repeaters you claim and the details you give for them, a history of actions on your account, and a record of each email we sent you |
@@ -79,7 +80,7 @@ We use this data to run our websites, maps, alerts and MQTT feeds, and to keep t
 | Purpose | Lawful basis under UK GDPR |
 | --- | --- |
 | Showing network activity, public channel messages and coverage | Legitimate interests: giving the community useful tools built from what is already on air |
-| Sharing the live feed and the last 7 days of packets through ScotMesh Stream | Legitimate interests: letting others build maps, apps and research from public radio data |
+| Sharing the live feed, the last 7 days of packets and AI app lookups through ScotMesh Stream | Legitimate interests: letting others build maps, apps and research from public radio data |
 | Knowing who has a Stream login and why, and ending access after misuse | Legitimate interests: accountability for the feed |
 | Removing nodes and observers, sending removal receipts and keeping a record of each removal | Legal obligation and legitimate interests: honouring your rights and being able to show we did |
 | Providing a ScotMesh account, a Stream login, a Beacon or CoreScope account, alerts or a wiki account you signed up for, and keeping the plans you share | Contract: providing the service you asked for |
@@ -94,6 +95,7 @@ Where we rely on legitimate interests, you can object (see [Your choices and rig
 Mesh data on our websites and maps is open to anyone on the internet. Account details, email addresses, passwords, IP addresses, server logs, monitoring keys and alert settings are never published. Two exceptions you choose: on CoreScope, the display name of each person who claims a repeater, and of the last person to edit its details, is shown on that repeater's page; and anyone with a shared plan's link can open it.
 
 - **ScotMesh Stream readers.** Anyone who signs up and agrees to the terms can read the live feed, and look back over the last 7 days through the web API: node names, public keys, locations, routes, signal details, observer status, public channel messages and encrypted packets. Removed nodes and observers are filtered out. Readers may keep their own copies, which we don't control; our terms ask them not to misuse the data or try to decrypt messages they don't already have the key for, such as private group chats.
+- **AI apps people connect.** Someone with a Stream account can let an app such as Claude or ChatGPT look things up for them: node names, public keys, locations and activity, observers, routes, and public channel messages with the sender's name, back to August 2026. What it looks up goes to the company that runs the app, under that company's own terms. A removed node is left out.
 - **Hosting providers.** Our servers are hosted by Contabo, in the UK, and the Online Amateur Radio Community (OARC).
 - **Proton.** Our email, including account confirmations and password resets for ScotMesh accounts, Stream, Beacon and CoreScope, removal receipts and copies of your data, is sent and stored by Proton AG in Switzerland.
 - **Discord.** You can link Discord to your ScotMesh account or sign in with it; Discord then tells us your ID, username, picture and email, and whether you're in the ScotMesh Discord server. ScotMesh Alerts sends your alerts as Discord messages, so turning on Alerts adds you to the ScotMesh Alerts Discord server.
@@ -101,7 +103,7 @@ Mesh data on our websites and maps is open to anyone on the internet. Account de
 
 We don't sell personal data or share it for advertising.
 
-Some recipients are outside the UK: Proton in Switzerland, which the UK recognises as giving adequate protection, Discord in the United States, and Stream readers anywhere. Public pages can be read from any country.
+Some recipients are outside the UK: Proton in Switzerland, which the UK recognises as giving adequate protection, Discord in the United States, and Stream readers, and the AI apps they connect, anywhere. Public pages can be read from any country.
 
 ## How long we keep it
 
@@ -118,7 +120,7 @@ We keep packets, including public channel messages, for up to 12 months, so cove
 | ScotMesh signed-in browsers | Until you sign out, or 30 days unused |
 | A ScotMesh sign-up whose email was never confirmed | Until its confirmation link runs out after a day |
 | Stream account: name, email, purpose, terms agreed | While the account is open, then 12 months. An account whose login and API key go unused for 12 months is closed |
-| Stream connection records (IP address and times), and daily counts of web API requests | 12 months |
+| Stream connection records (IP address and times), daily counts of web API requests and AI app lookups, and a log of changes to your account | 12 months |
 | Packets, battery readings and node details in the Stream web API, copied from Beacon | Packets and readings 7 days; node details as in Beacon |
 | Daily summaries of repeaters' batteries and links, made from that copy | 12 months |
 | A removed node's or observer's data | Hidden at once, deleted at 04:00 UK time at least 7 days later |
