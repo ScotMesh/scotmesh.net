@@ -51,7 +51,7 @@ A node name, or a location set at your home, can identify you. We show locations
 | Have a ScotMesh account | Your name, email address, a hashed password, and if you link Discord: your Discord ID, username, picture and whether you're in the ScotMesh Discord server. Also which of our services you have signed in to and when, each signed-in browser with its IP address, and a history of changes to the account |
 | Sign up for ScotMesh Stream | Your name, email address, what the feed is for (and a website or app link if you give one), a hashed password, when you agreed to the terms, and the IP address and time of each connection |
 | Use the Stream web API | When your key was made and last used, and how many requests you make each day. The key itself is kept only as a one-way hash |
-| Connect an AI app, such as Claude or ChatGPT, to Stream | The app's name, when you connected it and last used it, and how many lookups it makes each day. We don't keep your questions. Its access token is kept only as a one-way hash |
+| Connect an AI app, such as Claude or ChatGPT, to Stream | The app's name, when you connected it and last used it, and how many lookups it makes each day. We also keep each lookup the app makes, meaning the tool it used and what it looked for, so we can improve the tools and the answers they give. We never see what you type to the app. Its access token is kept only as a one-way hash |
 | Remove a node or observer | Its public key, a removal ID and a record of each step; your email address, only if you ask for a receipt |
 | Make a Beacon account | Your username, display name, email address, a hashed password, when you signed up and last signed in, and for each signed-in device its IP address, browser or app name and times. If you use them: your saved map pins and range, and the repeaters you ask for health readings with their guest passwords, stored encrypted |
 | Make a CoreScope account | Your display name, email address, a hashed password, when you signed up and last signed in, your signed-in devices, your synced settings (such as favourite nodes and saved filters), the repeaters you claim and the details you give for them, a history of actions on your account, and a record of each email we sent you |
@@ -81,6 +81,7 @@ We use this data to run our websites, maps, alerts and MQTT feeds, and to keep t
 | --- | --- |
 | Showing network activity, public channel messages and coverage | Legitimate interests: giving the community useful tools built from what is already on air |
 | Sharing the live feed, the last 7 days of packets and AI app lookups through ScotMesh Stream | Legitimate interests: letting others build maps, apps and research from public radio data |
+| Keeping the lookups AI apps make through Stream for a short time | Legitimate interests: finding out what fails or is missing, so we can improve the tools and the answers they give |
 | Knowing who has a Stream login and why, and ending access after misuse | Legitimate interests: accountability for the feed |
 | Removing nodes and observers, sending removal receipts and keeping a record of each removal | Legal obligation and legitimate interests: honouring your rights and being able to show we did |
 | Providing a ScotMesh account, a Stream login, a Beacon or CoreScope account, alerts or a wiki account you signed up for, and keeping the plans you share | Contract: providing the service you asked for |
@@ -122,6 +123,7 @@ We keep packets, including public channel messages, for up to 12 months, so cove
 | Stream account: name, email, purpose, terms agreed | While the account is open, then 12 months. An account whose login and API key go unused for 12 months is closed |
 | Stream connection records (IP address and times), daily counts of web API requests and AI app lookups, and a log of changes to your account | 12 months |
 | Packets, battery readings and node details in the Stream web API, copied from Beacon | Packets and readings 7 days; node details as in Beacon |
+| The lookups your AI app makes through Stream | 30 days, or until you close your Stream account if that's sooner |
 | Daily summaries of repeaters' batteries and links, made from that copy | 12 months |
 | A removed node's or observer's data | Hidden at once, deleted at 04:00 UK time at least 7 days later |
 | A removed node's public key | As long as it stays removed, so it stays filtered out |
